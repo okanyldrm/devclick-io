@@ -240,11 +240,137 @@
     color: var(--accent);
   }
 
-  .hint {
-    margin: 0;
-    font-size: 12px;
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--surface-border);
+  }
+
+  .divider span {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
     color: var(--text-faint);
-    text-align: center;
+    white-space: nowrap;
+  }
+
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .card-disabled {
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    opacity: 0.72;
+  }
+
+  .card-disabled:hover,
+  .card-disabled:focus-visible {
+    transform: none;
+    border-color: var(--surface-border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    opacity: 0.92;
+  }
+
+  .card-disabled:focus-visible {
+    outline: 2px solid var(--text-faint);
+    outline-offset: 3px;
+  }
+
+  .card-icon-muted {
+    background: var(--mono-tint);
+    color: var(--text-faint);
+  }
+
+  .status-offline {
+    color: var(--text-faint);
+  }
+
+  .status-offline .dot {
+    background: var(--text-faint);
+    animation: none;
+  }
+
+  .card-lock {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--text-faint);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 16, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 10;
+  }
+
+  .modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 340px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.35);
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    color: var(--text);
+  }
+
+  .modal-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-dim);
+  }
+
+  .modal-close {
+    align-self: flex-end;
+    margin-top: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+  }
+
+  .modal-close:hover {
+    opacity: 0.88;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -292,5 +418,70 @@
     </svg>
   </a>
 
-  <p class="hint">Opens dokploy.devclick.io in a new tab</p>
+  <div class="divider"><span>More projects</span></div>
+
+  <div class="card-list">
+    <button class="card card-disabled" type="button" aria-haspopup="dialog" onclick="showComingSoon('React App')">
+      <span class="card-icon card-icon-muted">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="2.4" fill="currentColor"/>
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5"/>
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" transform="rotate(60 12 12)"/>
+          <ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.5" transform="rotate(120 12 12)"/>
+        </svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title-row">
+          <span class="card-title">React App</span>
+          <span class="status status-offline"><span class="dot"></span>Offline</span>
+        </span>
+        <span class="card-url">Coming soon</span>
+      </span>
+      <svg class="card-lock" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="10.5" width="14" height="9" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <button class="card card-disabled" type="button" aria-haspopup="dialog" onclick="showComingSoon('.NET API')">
+      <span class="card-icon card-icon-muted">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M8.5 10.2v4.4M8.5 10.2l2.4 4.4M15.6 10v4.6h-.1c-1.6 0-2.6-1-2.6-2.3 0-1.3 1-2.3 2.6-2.3h.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="card-body">
+        <span class="card-title-row">
+          <span class="card-title">.NET API</span>
+          <span class="status status-offline"><span class="dot"></span>Offline</span>
+        </span>
+        <span class="card-url">Coming soon</span>
+      </span>
+      <svg class="card-lock" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="10.5" width="14" height="9" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
 </main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden onclick="if(event.target===this) closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <p class="modal-title" id="modalTitle">Coming soon</p>
+    <p class="modal-text" id="modalText"></p>
+    <button class="modal-close" type="button" onclick="closeModal()">Got it</button>
+  </div>
+</div>
+
+<script>
+  function showComingSoon(name) {
+    document.getElementById('modalText').textContent = name + " isn't deployed yet. Check back soon.";
+    document.getElementById('modalBackdrop').hidden = false;
+  }
+  function closeModal() {
+    document.getElementById('modalBackdrop').hidden = true;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
